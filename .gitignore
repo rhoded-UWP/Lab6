@@ -1,0 +1,8 @@
+# Claude Code local tool permissions — machine-specific absolute paths,
+# not project configuration.
+.claude/settings.local.json
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store

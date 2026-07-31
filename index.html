@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyClicker</title>
+<meta name="description" content="A simple browser clicker game. Click the button, earn money, hire investors.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="game">
+
+  <h1 class="game__title">MoneyClicker</h1>
+
+  <!-- The starting values are written here as well as in game.js, so the page
+       looks right for the instant before the script runs.
+
+       No aria-live on the counter. Once you own an investor this number changes
+       every single second, and a live region would make a screen reader read the
+       balance aloud once a second forever. The live region lives on the investor
+       count below instead, which only changes when you actually buy something. -->
+  <p class="counter" id="money">$0</p>
+  <p class="rate" id="rate">+0 / second</p>
+
+  <!-- A real <button>, not a styled <div>: focusable, fires on both Enter and
+       Space, and announces itself as a button. All free.
+
+       type="button" isn't strictly needed outside a form, but a <button> with
+       no type defaults to "submit" — which reloads the page. Cheap habit. -->
+  <button class="earn" id="earn-button" type="button">Earn Money</button>
+
+  <!-- ── The shop ──────────────────────────────────────────
+       One row per upgrade type. There's one type today; a second one would be
+       a second .shop__row and nothing else. -->
+  <section class="shop" aria-labelledby="shop-heading">
+    <h2 class="section__head" id="shop-heading">Upgrades</h2>
+
+    <div class="shop__row">
+      <div class="shop__info">
+        <p class="shop__name">Investor</p>
+        <p class="shop__note">Earns money for you every second.</p>
+      </div>
+      <!-- aria-live here rather than on the balance: this changes only on
+           purchase, which is the event actually worth announcing. -->
+      <p class="shop__owned">owned <span id="investor-count" aria-live="polite">0</span></p>
+    </div>
+
+    <!-- The label is rewritten by updateDisplay() with the live price. -->
+    <button class="buy" id="buy-investor" type="button" disabled>Buy &mdash; $15</button>
+  </section>
+
+</main>
+
+<!-- defer waits until the HTML above is parsed. Without it the script runs
+     first, getElementById returns null, and the first click throws. -->
+<script src="game.js" defer></script>
+
+</body>
+</html>

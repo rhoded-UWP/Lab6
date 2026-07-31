@@ -1,0 +1,220 @@
+/* ==========================================================
+   MoneyClicker — styling.
+
+   Deliberately small. This lab is about the JavaScript; the CSS
+   just needs to get out of the way and be readable.
+   ========================================================== */
+
+:root {
+  --bg: #11151c;
+  --card: #1b212b;
+  --line: #2b3341;
+  --ink: #f2f5f8;
+  --ink-dim: #98a4b3;
+  --accent: #21c07a;
+  --accent-dark: #189460;
+
+  /* The disabled / "can't afford it" colors. */
+  --muted: #39424f;
+  --muted-ink: #7c8794;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── The card ─────────────────────────────────────────── */
+
+.game {
+  width: 100%;
+  max-width: 24rem;
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
+
+  background: var(--card);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.game__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* Shared heading style for the Upgrades and Your Investors sections. */
+.section__head {
+  margin: 0 0 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-align: left;
+}
+
+/* ── Counter and income rate ──────────────────────────── */
+
+.counter {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+
+  /* Every digit gets the same width, so the number stops shifting
+     sideways as it counts up. */
+  font-variant-numeric: tabular-nums;
+}
+
+.rate {
+  margin: 0 0 2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+
+/* Shared shape. .earn is the primary action; .buy is secondary. */
+.earn,
+.buy {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.625rem;
+
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background 120ms ease, color 120ms ease, transform 80ms ease;
+}
+
+.earn {
+  background: var(--accent);
+  color: #07130d;
+}
+
+.earn:hover {
+  background: var(--accent-dark);
+}
+
+.earn:active {
+  transform: translateY(1px);
+}
+
+/* Secondary: outlined rather than filled, so the primary action stays obvious. */
+.buy {
+  font-size: 1rem;
+  min-height: 3rem;
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* :not(:disabled) on the hover rules — otherwise a button you can't afford
+   still lights up under the mouse, which reads as "click me". */
+.buy:hover:not(:disabled) {
+  background: var(--accent);
+  color: #07130d;
+}
+
+.buy:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* The "gray it out" state. JavaScript sets the disabled property; this is what
+   the player actually sees. Note the browser also blocks the click, skips it
+   with Tab, and announces it as unavailable — all from that one property. */
+.buy:disabled {
+  background: var(--muted);
+  color: var(--muted-ink);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Keyboard users need to see where they are. :focus-visible shows the ring for
+   Tab but not for a mouse click — so you get the accessibility without the
+   outline sticking around after every click. */
+.earn:focus-visible,
+.buy:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ── Shop ─────────────────────────────────────────────── */
+
+.shop {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.shop__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.shop__name {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.shop__note {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+}
+
+.shop__owned {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.shop__owned span {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Motion ───────────────────────────────────────────── */
+
+/* Respect a system-level "reduce motion" preference. */
+@media (prefers-reduced-motion: reduce) {
+  .earn,
+  .buy {
+    transition: none;
+  }
+  .earn:active,
+  .buy:active:not(:disabled) {
+    transform: none;
+  }
+}
